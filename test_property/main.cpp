@@ -8,16 +8,16 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
     QQmlApplicationEngine engine;
 
-    // QML側で "MyLib 1.0" として BackEnd クラスを使えるように登録
-    // qmlRegisterType<BackEnd>("com.example.backend", 1, 0, "BackEnd");
-
+    // BackEndクラスのインスタンスを作成
     BackEnd backend;
+
+    // QMLから "BackEnd" という名前でアクセスできるようにする
     engine.rootContext()->setContextProperty(
         "BackEnd",
         &backend
         );
 
-    //QQmlApplicationEngine engine;
+    // QMLファイルを読み込む
     engine.load(QUrl(QStringLiteral("qrc:/main.qml")));
 
     return app.exec();
