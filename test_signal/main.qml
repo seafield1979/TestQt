@@ -5,15 +5,13 @@ ApplicationWindow {
     visible: true
         width: 400
         height: 300
-        title: "Sample App"
-
-        // 【修正箇所】背景色を白に設定
+        title: "Test Signal"
         color: "#ffffff"
 
     // C++からのシグナルを受け取る
     Connections {
-        target: myCommunicator
-        function onMessageReceived(msg) {
+        target: BackEnd // C++のクラスのインスタンスを指定
+        function onMessageCtoQML(msg) {
             statusText.text = msg
         }
     }
@@ -24,12 +22,10 @@ ApplicationWindow {
 
         Button {
             text: "C++に送る"
-            // 背景
             background: Rectangle {
                 color: parent.pressed ? "#0055aa": "#0088ff"
                 radius: 5   // 角丸
             }
-            // 文字のカスタマイズ
             contentItem: Text {
                 text: parent.text
                 color: "white"
@@ -39,8 +35,8 @@ ApplicationWindow {
             }
 
             onClicked: {
-                // C++のメソッドを呼び出し
-                myCommunicator.sendToCpp("Hello from QML!")
+                // ★C++のシグナルを呼び出す
+                BackEnd.sendToCpp("Hello from QML!")
             }
         }
 

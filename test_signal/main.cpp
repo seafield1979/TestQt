@@ -1,23 +1,22 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
-#include "communicator.h"
+#include "Backend.h"
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
     QQmlApplicationEngine engine;
 
-    Communicator communicator;
+    BackEnd backend; // C++のクラスのインスタンスを作成
 
     // QMLから "myCommunicator" という名前でアクセスできるようにする
     engine.rootContext()->setContextProperty(
-        "myCommunicator",
-        &communicator
+        "BackEnd",
+        &backend
     );
 
     engine.load(QUrl(QStringLiteral("qrc:/main.qml")));
-    //engine.load(QUrl(QStringLiteral("qrc:/main.qml")));   // 2つめのウィンドウ
 
     return app.exec();
 }
